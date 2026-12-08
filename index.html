@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Venture BEP, Unit Economics &amp; 12-Month P&amp;L Planner</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312263A'/%3E%3Cpath d='M6 23L13 16L18 19L26 9' fill='none' stroke='%23FAF8F5' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='26' cy='9' r='2.5' fill='%2310B981'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand-block">
+        <div class="brand-eyebrow">Digital Venture Financial Modeling</div>
+        <h1>BEP, Unit Economics &amp; 12-Month P&amp;L Planner</h1>
+        <p class="subtitle">Interactive break-even modeling, SaaS LTV/CAC sensitivity, cash runway forecasting, and investor-ready monthly P&amp;L schedules.</p>
+      </div>
+      <div class="topbar-actions no-print">
+        <button id="btn-print-brief" class="btn btn-secondary" type="button">Print Investor Brief</button>
+        <button id="btn-export-csv" class="btn btn-secondary" type="button">Export CSV</button>
+        <button id="btn-reset" class="btn btn-ghost" type="button">Reset</button>
+      </div>
+    </header>
+
+    <section class="scenario-strip card no-print" aria-label="Growth Scenario Selector">
+      <div class="scenario-presets">
+        <span class="strip-label">Growth Scenario:</span>
+        <div class="btn-group" role="group" aria-label="Growth Scenario Presets">
+          <button class="preset-btn" data-preset="conservative" type="button">Conservative</button>
+          <button class="preset-btn active" data-preset="base" type="button">Base</button>
+          <button class="preset-btn" data-preset="aggressive" type="button">Aggressive</button>
+        </div>
+      </div>
+      <div class="scenario-save">
+        <input id="scenario-name" class="input-control" type="text" placeholder="Scenario name (e.g., Seed Plan B)" aria-label="Saved scenario name">
+        <button id="btn-save-scenario" class="btn btn-primary btn-sm" type="button">Save Scenario</button>
+        <select id="saved-scenarios-select" class="input-control" aria-label="Load saved scenario">
+          <option value="">Saved Scenarios (0)</option>
+        </select>
+      </div>
+    </section>
+
+    <section class="kpi-grid" aria-label="Unit Economics KPIs">
+      <article class="kpi-card">
+        <span class="kpi-label">Break-Even Units</span>
+        <strong id="kpi-bep-units" class="kpi-value">0</strong>
+        <span id="kpi-bep-units-sub" class="kpi-sub">Active customers required</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Break-Even Revenue</span>
+        <strong id="kpi-bep-rev" class="kpi-value">$0</strong>
+        <span class="kpi-sub">Monthly recurring threshold</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Contribution Margin</span>
+        <strong id="kpi-cm-pct" class="kpi-value">0%</strong>
+        <span id="kpi-cm-sub" class="kpi-sub">$0 / unit margin</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">LTV / CAC Ratio</span>
+        <strong id="kpi-ltv-cac" class="kpi-value">0.0x</strong>
+        <span id="kpi-ltv-sub" class="kpi-sub">Payback: 0 mo</span>
+      </article>
+      <article class="kpi-card">
+        <span class="kpi-label">Cash Runway</span>
+        <strong id="kpi-runway" class="kpi-value">0 mo</strong>
+        <span id="kpi-runway-sub" class="kpi-sub">12-month cash status</span>
+      </article>
+    </section>
+
+    <div class="cockpit-grid">
+      <aside class="card cockpit-panel no-print" aria-label="Financial Assumptions Cockpit">
+        <div class="panel-header">
+          <div>
+            <h2>Unit Economics Cockpit</h2>
+            <p class="panel-desc">Adjust sliders or enter exact figures to recalculate 12-month P&amp;L.</p>
+          </div>
+        </div>
+        <div class="controls-list">
+          <div class="control-item">
+            <div class="control-head">
+              <label for="inp-price">Unit Price / ARPU ($/mo)</label>
+              <input id="num-price" class="num-mini" type="number" min="5" max="1000" step="1" value="65" aria-label="Unit Price numeric">
+            </div>
+            <input id="inp-price" type="range" min="10" max="500" step="5" value="65">
+          </div>
+
+          <div class="control-item">
+            <div class="control-head">
+              <label for="inp-cogs">Variable COGS / Unit ($/mo)</label>
+              <input id="num-cogs" class="num-mini" type="number" min="0" max="500" step="1" value="15" aria-label="Variable COGS numeric">
+            </div>
+            <input id="inp-cogs" type="range" min="0" max="250" step="1" value="15">
+          </div>
+
+          <div class="control-item">
+            <div class="control-head">
+              <label for="inp-opex">Fixed Monthly Opex ($)</label>
+              <input id="num-opex" class="num-mini" type="number" min="1000" max="250000" step="500" value="18000" aria-label="Fixed Monthly Opex numeric">
+            </div>
+            <input id="inp-opex" type="range" min="2000" max="80000" step="500" value="18000">
+          </div>
+
+          <div class="control-item">
+            <div class="control-head">
+              <label for="inp-cac">Acquisition Cost — CAC ($)</label>
+              <input id="num-cac" class="num-mini" type="number" min="0" max="2000" step="5" value="120" aria-label="CAC numeric">
+            </div>
+            <input id="inp-cac" type="range" min="10" max="600" step="5" value="120">
+          </div>
+
+          <div class="control-item">
+            <div class="control-head">
+              <label for="inp-churn">Monthly Churn (%)</label>
+              <input id="num-churn" class="num-mini" type="number" min="0.5" max="25" step="0.5" value="3.5" aria-label="Monthly Churn numeric">
+            </div>
+            <input id="inp-churn" type="range" min="0.5" max="15" step="0.5" value="3.5">
+          </div>
+
+          <div class="control-item">
+            <div class="control-head">
+              <label for="inp-cash">Starting Cash ($)</label>
+              <input id="num-cash" class="num-mini" type="number" min="0" max="5000000" step="5000" value="160000" aria-label="Starting Cash numeric">
+            </div>
+            <input id="inp-cash" type="range" min="10000" max="500000" step="5000" value="160000">
+          </div>
+
+          <div class="control-split">
+            <div class="form-row">
+              <label for="num-start-cust">Start Customers</label>
+              <input id="num-start-cust" class="input-control" type="number" min="0" max="5000" step="5" value="120">
+            </div>
+            <div class="form-row">
+              <label for="num-new-cust">M1 New Adds</label>
+              <input id="num-new-cust" class="input-control" type="number" min="1" max="1000" step="1" value="32">
+            </div>
+            <div class="form-row">
+              <label for="num-growth">Adds Growth %/mo</label>
+              <input id="num-growth" class="input-control" type="number" min="0" max="50" step="1" value="12">
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div class="visuals-stack">
+        <section class="card chart-panel">
+          <div class="panel-header">
+            <div>
+              <h2>12-Month Revenue vs. Total Cost &amp; BEP Intersection</h2>
+              <p id="bep-callout-text" class="panel-desc">Calculating break-even crossover point...</p>
+            </div>
+            <div class="chart-legend">
+              <span class="legend-item"><i class="swatch swatch-rev"></i> Monthly Revenue</span>
+              <span class="legend-item"><i class="swatch swatch-cost"></i> Total Monthly Cost</span>
+              <span class="legend-item"><i class="swatch swatch-bep"></i> BEP Crossover</span>
+            </div>
+          </div>
+          <div id="bep-svg-chart" class="chart-wrap"></div>
+        </section>
+
+        <section class="card brief-summary" id="investor-brief-box">
+          <div class="panel-header">
+            <div>
+              <h2>Executive Investor Brief</h2>
+              <p class="panel-desc">Auto-generated summary of unit economics and 12-month operating trajectory.</p>
+            </div>
+            <span id="brief-scenario-tag" class="status-pill">Base Scenario</span>
+          </div>
+          <p id="brief-narrative" class="brief-copy"></p>
+        </section>
+      </div>
+    </div>
+
+    <section class="card table-card">
+      <div class="panel-header pad-header">
+        <div>
+          <h2>12-Month Operating P&amp;L &amp; Cash Schedule</h2>
+          <p class="panel-desc">Monthly customer cohort progression, gross margin, acquisition spend, EBITDA, and ending cash balance.</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>Active Cust</th>
+              <th>New / Churn</th>
+              <th>Revenue</th>
+              <th>Var COGS</th>
+              <th>Gross Profit</th>
+              <th>Opex + CAC</th>
+              <th>Net P&amp;L</th>
+              <th>Ending Cash</th>
+            </tr>
+          </thead>
+          <tbody id="pl-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      <span>Digital Venture Financial Planner · Tabular-numeric P&amp;L &amp; local scenario storage</span>
+      <span>Formula: BEP Units = Fixed Opex / (Price − Variable COGS)</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
