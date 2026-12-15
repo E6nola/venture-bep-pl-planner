@@ -4,6 +4,13 @@
 
 An interactive financial modeling and unit-economics cockpit for digital ventures and SaaS startups, featuring real-time Break-Even Point (BEP) intersection charting, LTV/CAC sensitivity, cash runway tracking, and a 12-month P&L operating schedule.
 
+## Compare two cost scenarios
+
+1. Choose **Base** and note the unit price, variable cost per unit, fixed monthly expenses and break-even units.
+2. Increase **Variable COGS / Unit** while keeping it below the unit price. Hold the other inputs fixed.
+3. Check the change in contribution per unit. For example, a price of $30 and variable cost of $10 leave $20 toward fixed expenses. At $12 in variable cost, each unit contributes $18.
+4. Compare the new break-even volume with the monthly revenue and cost chart. The unit threshold answers how many customers cover fixed expenses. The chart also reflects when customers arrive and what it costs to acquire them.
+
 ## Key Capabilities
 
 - **Interactive Unit Economics Cockpit**: Synchronized sliders and numeric inputs for Unit Price (ARPU), Variable COGS, Fixed Monthly Opex, CAC, Monthly Churn %, Starting Cash, and acquisition growth rate.
