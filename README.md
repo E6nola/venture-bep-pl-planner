@@ -2,7 +2,7 @@
 
 **Live Demo:** [https://e6nola.github.io/venture-bep-pl-planner/](https://e6nola.github.io/venture-bep-pl-planner/)
 
-An interactive financial modeling and unit-economics cockpit for digital ventures and SaaS startups, featuring real-time Break-Even Point (BEP) intersection charting, LTV/CAC sensitivity, cash runway tracking, and a 12-month P&L operating schedule.
+An interactive financial modeling broadsheet for digital ventures and SaaS startups, featuring live Break-Even Point (BEP) curve plotting, unit economics composition analysis, LTV/CAC sensitivity, cash runway tracking, and a 12-month operating P&L schedule.
 
 ## Compare two cost scenarios
 
@@ -13,11 +13,12 @@ An interactive financial modeling and unit-economics cockpit for digital venture
 
 ## Key Capabilities
 
-- **Interactive Unit Economics Cockpit**: Synchronized sliders and numeric inputs for Unit Price (ARPU), Variable COGS, Fixed Monthly Opex, CAC, Monthly Churn %, Starting Cash, and acquisition growth rate.
-- **Growth Scenario Presets & Saved Scenarios**: Switch instantly between `Conservative`, `Base`, and `Aggressive` profiles, or persist custom scenarios in `localStorage`.
-- **Live KPI Scorecard**: Computes `BEP Units`, `BEP Revenue`, `Contribution Margin %`, `LTV / CAC Ratio` with CAC payback months, and `Cash Runway`.
-- **12-Month Revenue vs. Total Cost SVG Chart**: Plots monthly revenue against total cost (COGS + Opex + CAC) and highlights the exact operating break-even crossover month.
-- **Investor Brief & Exports**: Print-ready `@media print` Investor Brief layout and one-click CSV export of the 12-month P&L schedule.
+- **Executive Break-Even Broadsheet**: Displays the monthly break-even unit threshold, contribution margin ratio, monthly BEP revenue, LTV/CAC ratio with payback period, and Year-1 net P&L on a 61.8 : 38.2 split layout.
+- **Unit Economics Composition Tape**: Live proportional breakdown comparing 12-month Variable COGS, Fixed Overhead, and Contribution Margin.
+- **Synchronized Unit Economics Cockpit**: Paired range sliders and numeric inputs for Unit Price (ARPU), Variable COGS, Fixed Monthly Opex, CAC, Monthly Churn %, Starting Cash, starting customers, M1 new adds, and monthly acquisition growth rate.
+- **Growth Scenario Presets & Local Snapshots**: Switch between `Conservative`, `Base`, and `Aggressive` profiles, or save, reload, and remove custom snapshots in `localStorage`.
+- **Daylight 12-Month Revenue vs. Total Cost Chart**: Inline SVG chart comparing solid monthly revenue against dashed total cost (COGS + Opex + CAC) with an explicit break-even crossover marker and interactive month telemetry strip.
+- **12-Month Settlement Drawer & Exports**: Summarizes cumulative revenue, total cost, Month 12 ending cash, runway, and net profit, paired with one-click CSV export and a monochrome `@media print` Investor Brief layout.
 
 ## Information Systems Domain Context
 
@@ -25,9 +26,10 @@ Connects digital business strategy with financial engineering: quantifying how p
 
 ## Tech Stack
 
-- Vanilla HTML5, CSS3, ES6+ JavaScript (zero external dependencies)
-- Inline SVG charts & responsive editorial light theme (`#FAF8F5` / `#12263A` / `#16587B`)
+- Vanilla HTML5, CSS3, ES6+ JavaScript (zero runtime dependencies)
+- Inline SVG data visualization, tabular numeric typography (`Bodoni Moda` + `Jost`), and high-contrast editorial broadsheet styling (`#FFFFFF` / `#0A0A0A` / `#F8D028` / `#DFE1DD` / `#ECEEE9`)
 
 ## Author
 
-**Muhammad Sultan Hafidz Herawan (E6nola)**
+**Muhammad Sultan Hafidz Herawan**  
+S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · Universitas Dian Nuswantoro (UDINUS)
