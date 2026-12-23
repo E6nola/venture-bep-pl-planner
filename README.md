@@ -1,5 +1,8 @@
 # Digital Venture BEP, Unit Economics & 12-Month P&L Planner
 
+![venture-bep-pl-planner preview](assets/preview.png)
+
+
 **Live Demo:** [https://e6nola.github.io/venture-bep-pl-planner/](https://e6nola.github.io/venture-bep-pl-planner/)
 
 An interactive financial modeling broadsheet for digital ventures and SaaS startups, featuring live Break-Even Point (BEP) curve plotting, unit economics composition analysis, LTV/CAC sensitivity, cash runway tracking, and a 12-month operating P&L schedule.
