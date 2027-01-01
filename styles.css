@@ -1,40 +1,34 @@
-/* ==========================================================================
-   SOLAR NOIR v1.0 — Venture BEP, Unit Economics & 12-Month P&L Broadsheet
-   Palette: #F8D028 / #F8B828 / #FFFFFF / #0A0A0A / #DFE1DD / #ECEEE9
-   Grid: Golden Symmetry Phi (61.8% : 38.2%) + Strict 8pt Rhythm
-   ========================================================================== */
-
 :root {
-  /* Locked SOLAR NOIR Primitives */
-  --sn-solar: #F8D028;
-  --sn-solar-ring: #F8B828;
+  
+  --sn-solar: #1D1D1F;
+  --sn-solar-ring: #EAEAEF;
   --sn-white: #FFFFFF;
-  --sn-ink: #0A0A0A;
-  --sn-stone: #DFE1DD;
-  --sn-stone-soft: #ECEEE9;
-  --sn-hairline: #C6C8C2;
-  --sn-muted: #636560;
-  --sn-dark-surface: #141414;
-  --sn-dark-border: #262626;
-  --sn-dark-muted: #9A9C96;
-  --sn-destructive-light: #C81E1E;
+  --sn-ink: #1D1D1F;
+  --sn-stone: #EFEFF2;
+  --sn-stone-soft: #F5F5F7;
+  --sn-hairline: #E8E8EC;
+  --sn-muted: #6E6E73;
+  --sn-dark-surface: #2C2C2E;
+  --sn-dark-border: #3A3A3C;
+  --sn-dark-muted: #A1A1A6;
+  --sn-destructive-light: #D92D20;
   --sn-destructive-noir: #F87171;
 
-  /* Adaptive Brand Accent Tokens */
+  
   --accent-primary: var(--sn-solar);
   --accent-ring: var(--sn-solar-ring);
-  --accent-on: var(--sn-ink);
+  --accent-on: #FFFFFF;
 
-  /* Typography */
-  --font-display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
-  --font-ui: "Jost", "Futura", system-ui, -apple-system, sans-serif;
+  
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-ui: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  /* Sharp vs. Soft Radius Polarity */
-  --radius-sharp: 0px;
+  
+  Npx;
   --radius-sheet-top: 24px 24px 0 0;
   --radius-pill: 9999px;
 
-  /* 8-Point Grid Scale (4px micro exception for dot/icon pairs) */
+  
   --space-micro: 4px;
   --space-1: 8px;
   --space-2: 16px;
@@ -43,7 +37,7 @@
   --space-6: 48px;
   --space-8: 64px;
 
-  /* Editorial Motion */
+  
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --duration-press: 100ms;
   --duration-snap: 140ms;
@@ -51,7 +45,6 @@
   --duration-reveal: 260ms;
 }
 
-/* --- Base Reset & Browser Surface Polish ---------------------------------- */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -68,7 +61,7 @@ body {
   background: var(--sn-white);
   color: var(--sn-ink);
   font-family: var(--font-ui);
-  font-size: 1rem; /* Locked 16px floor */
+  font-size: 1rem; 
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -77,8 +70,8 @@ body {
 }
 
 ::selection {
-  background: var(--accent-primary);
-  color: var(--accent-on);
+  background: #1D1D1F;
+  color: #FFFFFF;
 }
 
 ::-webkit-scrollbar {
@@ -120,28 +113,26 @@ body {
   padding: var(--space-1) var(--space-2);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   text-decoration: none;
 }
 
 .skip-link:focus-visible {
   left: var(--space-2);
-  outline: 2px solid var(--accent-primary);
+  outline: 2px solid #1D1D1F;
   outline-offset: 2px;
 }
 
-/* Focus-Visible Governance (Zero Box-Shadow) */
 :focus-visible {
   outline: 2px solid var(--sn-ink);
   outline-offset: 2px;
 }
 
 [data-surface="noir"] :focus-visible {
-  outline-color: var(--accent-primary);
+  outline-color: #FFFFFF;
 }
 
-/* Interactive Cursor Hygiene */
 button:not(:disabled),
 a[href],
 select:not(:disabled),
@@ -162,14 +153,12 @@ input:disabled {
   font-variant-numeric: tabular-nums;
 }
 
-/* Signature -90deg Vertical Editorial Type */
 .sn-vertical-rl {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   white-space: nowrap;
 }
 
-/* --- Masthead (Sticky 64px Hairline Header) ------------------------------- */
 .masthead {
   position: sticky;
   top: 0;
@@ -209,10 +198,11 @@ input:disabled {
   width: 0.72em;
   height: 0.72em;
   border-radius: var(--radius-pill);
-  background: var(--accent-primary);
+  background: #1D1D1F;
   margin: 0 0.05em;
   vertical-align: -0.02em;
-}
+
+  color: #FFFFFF;}
 
 .preset-nav {
   display: flex;
@@ -231,7 +221,7 @@ input:disabled {
   font-family: var(--font-ui);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--sn-muted);
   display: inline-flex;
@@ -256,7 +246,7 @@ input:disabled {
 .preset-btn.active {
   background: var(--sn-ink);
   color: var(--sn-white);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   font-weight: 600;
 }
 
@@ -270,8 +260,9 @@ input:disabled {
 }
 
 .preset-btn.active .preset-dot {
-  background: var(--accent-primary);
-}
+  background: #1D1D1F;
+
+  color: #FFFFFF;}
 
 .masthead-actions {
   display: flex;
@@ -284,13 +275,13 @@ input:disabled {
   background: var(--sn-white);
   color: var(--sn-ink);
   border: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   min-height: 44px;
   padding: 0 var(--space-2);
   font-family: var(--font-ui);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   display: inline-flex;
   align-items: center;
@@ -304,7 +295,7 @@ input:disabled {
 }
 
 .btn-hairline:hover {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   background: var(--sn-stone-soft);
 }
 
@@ -327,14 +318,14 @@ input:disabled {
   appearance: none;
   background: var(--sn-ink);
   color: var(--sn-white);
-  border: 1px solid var(--sn-ink);
-  border-radius: var(--radius-sharp);
+  border: 1px solid #E8E8EC;
+  border-radius: 9999px;
   min-height: 44px;
   padding: 0 var(--space-2);
   font-family: var(--font-ui);
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   display: inline-flex;
   align-items: center;
@@ -347,9 +338,9 @@ input:disabled {
 }
 
 .btn-ink:hover {
-  background: var(--accent-primary);
-  color: var(--accent-on);
-  border-color: var(--accent-primary);
+  background: #1D1D1F;
+  color: #FFFFFF;
+  border-color: #E8E8EC;
 }
 
 .btn-ink:active {
@@ -367,7 +358,6 @@ input:disabled {
   fill: none;
 }
 
-/* --- Main Page Shell & Golden Symmetry Phi Split -------------------------- */
 .page-main {
   max-width: 1440px;
   margin: 0 auto;
@@ -379,7 +369,6 @@ input:disabled {
   border-bottom: 1px solid var(--sn-hairline);
 }
 
-/* --- Left 61.8% Pure White Swiss Financial Broadsheet --------------------- */
 .broadsheet-col {
   min-width: 0;
   background: var(--sn-white);
@@ -415,7 +404,6 @@ input:disabled {
   max-width: 62ch;
 }
 
-/* Validation / Risk Inline Alert Banner (Zero thick border-left) */
 .model-alert {
   display: flex;
   align-items: flex-start;
@@ -447,7 +435,6 @@ input:disabled {
   font-weight: 600;
 }
 
-/* Golden Eye-Point Hero Break-Even Broadsheet Strip (ZERO Boxed Cards) */
 .hero-broadsheet {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.9fr);
@@ -511,7 +498,7 @@ input:disabled {
 .hero-unit-tag {
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--sn-muted);
   white-space: nowrap;
@@ -522,9 +509,9 @@ input:disabled {
   align-items: center;
   justify-content: center;
   gap: var(--space-micro);
-  background: var(--accent-primary);
-  color: var(--accent-on);
-  border-radius: var(--radius-sharp);
+  background: #1D1D1F;
+  color: #FFFFFF;
+  border-radius: 9999px;
   padding: var(--space-1) 6px;
   min-height: 76px;
   font-family: var(--font-ui);
@@ -543,7 +530,6 @@ input:disabled {
   font-variant-numeric: tabular-nums;
 }
 
-/* Open Unboxed Secondary Metrics Separated by 1px Vertical Hairlines */
 .open-metrics {
   min-width: 0;
   display: grid;
@@ -604,7 +590,6 @@ input:disabled {
   line-height: 1.35;
 }
 
-/* --- Swiss Proportional Unit Economics Tape (0px Sharp Triad Bar) --------- */
 .tape-section {
   display: flex;
   flex-direction: column;
@@ -666,8 +651,8 @@ input:disabled {
 }
 
 .tape-seg-fixed {
-  background: var(--accent-primary);
-  color: var(--accent-on);
+  background: #D2D2D7;
+  color: #1D1D1F;
 }
 
 .tape-seg-margin {
@@ -712,7 +697,8 @@ input:disabled {
 }
 
 .tape-swatch.is-cogs { background: var(--sn-ink); }
-.tape-swatch.is-fixed { background: var(--accent-primary); border: 1px solid var(--sn-ink); }
+.tape-swatch.is-fixed { background: #D2D2D7; border: 1px solid #E8E8EC; 
+  color: #1D1D1F;}
 .tape-swatch.is-margin { background: var(--sn-stone); border: 1px solid var(--sn-hairline); }
 
 .tape-key strong {
@@ -720,7 +706,6 @@ input:disabled {
   font-weight: 600;
 }
 
-/* --- Daylight #ECEEE9 Break-Even & 12-Month P&L SVG Chart ----------------- */
 .chart-section {
   display: flex;
   flex-direction: column;
@@ -789,15 +774,16 @@ input:disabled {
   width: 10px;
   height: 10px;
   border-radius: var(--radius-pill);
-  background: var(--accent-primary);
+  background: #1D1D1F;
   border: 1.5px solid var(--sn-ink);
   display: inline-block;
-}
+
+  color: #FFFFFF;}
 
 .chart-stage {
   background: var(--sn-stone-soft);
   border: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   padding: var(--space-2) var(--space-2) var(--space-1);
 }
 
@@ -840,7 +826,6 @@ input:disabled {
   font-weight: 600;
 }
 
-/* --- Right 38.2% Unit Economics & Scenario Tri-Band Column ---------------- */
 .triband-col {
   min-width: 0;
   background: var(--sn-white);
@@ -850,7 +835,6 @@ input:disabled {
   justify-content: space-between;
 }
 
-/* Band 1: Pure White Architectural Parameter Cockpit */
 .triband-controls {
   padding: var(--space-2) var(--space-4) var(--space-2);
   display: flex;
@@ -923,7 +907,7 @@ input:disabled {
 
 .underline-num:focus {
   outline: none;
-  border-bottom: 2px solid var(--sn-ink);
+  border-bottom: 2px solid #E8E8EC;
 }
 
 .underline-num:focus-visible {
@@ -931,7 +915,6 @@ input:disabled {
   outline-offset: 2px;
 }
 
-/* Custom Solar Noir Architectural Range Slider */
 .sn-range {
   -webkit-appearance: none;
   appearance: none;
@@ -968,10 +951,11 @@ input:disabled {
 
 .sn-range:hover::-webkit-slider-thumb,
 .sn-range:active::-webkit-slider-thumb {
-  background: var(--accent-primary);
-  border-color: var(--sn-ink);
+  background: #1D1D1F;
+  border-color: #E8E8EC;
   transform: scale(1.12);
-}
+
+  color: #FFFFFF;}
 
 .sn-range::-moz-range-track {
   height: 2px;
@@ -994,11 +978,11 @@ input:disabled {
 
 .sn-range:hover::-moz-range-thumb,
 .sn-range:active::-moz-range-thumb {
-  background: var(--accent-primary);
-  border-color: var(--sn-ink);
-}
+  background: #1D1D1F;
+  border-color: #E8E8EC;
 
-/* Cohort 3-Column Underline Row */
+  color: #FFFFFF;}
+
 .cohort-row {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1029,7 +1013,7 @@ input:disabled {
   background: transparent;
   border: none;
   border-bottom: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 16px;
   font-family: var(--font-ui);
   font-size: 0.9375rem;
   font-weight: 500;
@@ -1049,7 +1033,7 @@ input:disabled {
 
 .underline-input:focus {
   outline: none;
-  border-bottom: 2px solid var(--sn-ink);
+  border-bottom: 2px solid #E8E8EC;
 }
 
 .underline-input:focus-visible {
@@ -1057,7 +1041,6 @@ input:disabled {
   outline-offset: 2px;
 }
 
-/* Scenario Snapshot Save & Load Strip */
 .scenario-archive {
   padding-top: var(--space-1);
   border-top: 1px solid var(--sn-hairline);
@@ -1088,7 +1071,7 @@ input:disabled {
   background: var(--sn-white);
   border: none;
   border-bottom: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 16px;
   font-family: var(--font-ui);
   font-size: 0.9375rem;
   color: var(--sn-ink);
@@ -1110,7 +1093,6 @@ input:disabled {
   color: var(--sn-muted);
 }
 
-/* Band 2 + Band 3: Rising Ink Black [24,24,0,0] Settlement -> Sunburst Yellow CTA */
 .triband-drawer {
   margin-top: auto;
   display: flex;
@@ -1150,7 +1132,7 @@ input:disabled {
   gap: var(--space-1);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--sn-white);
   font-variant-numeric: tabular-nums;
@@ -1160,9 +1142,10 @@ input:disabled {
   width: 8px;
   height: 8px;
   border-radius: var(--radius-pill);
-  background: var(--accent-primary);
+  background: #1D1D1F;
   flex-shrink: 0;
-}
+
+  color: #FFFFFF;}
 
 .status-dot-risk {
   width: 8px;
@@ -1251,7 +1234,7 @@ input:disabled {
   font-weight: 600;
   line-height: 1;
   letter-spacing: -0.02em;
-  color: var(--accent-primary);
+  color: #1D1D1F;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
@@ -1261,14 +1244,14 @@ input:disabled {
   width: 100%;
   min-height: 56px;
   padding: var(--space-2) var(--space-4);
-  background: var(--accent-primary);
-  color: var(--accent-on);
+  background: #1D1D1F;
+  color: #FFFFFF;
   border: none;
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   font-family: var(--font-ui);
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   display: inline-flex;
   align-items: center;
@@ -1279,14 +1262,14 @@ input:disabled {
 }
 
 .triband-cta:hover {
-  background: var(--accent-ring);
-}
+  background: #1D1D1F;
+
+  color: #FFFFFF;}
 
 .triband-cta:active {
   transform: scale(0.985);
 }
 
-/* --- Stone Mist Executive Investor Brief Band ----------------------------- */
 .brief-band {
   background: var(--sn-stone);
   border-bottom: 1px solid var(--sn-hairline);
@@ -1343,13 +1326,13 @@ input:disabled {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  background: var(--accent-primary);
-  color: var(--accent-on);
-  border-radius: var(--radius-sharp);
+  background: #1D1D1F;
+  color: #FFFFFF;
+  border-radius: 9999px;
   padding: 6px var(--space-2);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 
@@ -1414,7 +1397,6 @@ input:disabled {
   font-variant-numeric: tabular-nums;
 }
 
-/* --- Open Horizontal Hairline 12-Month Operating P&L Ledger --------------- */
 .ledger-band {
   background: var(--sn-white);
   padding: var(--space-6) var(--space-6) var(--space-6);
@@ -1461,16 +1443,15 @@ input:disabled {
   align-items: center;
   gap: 6px;
   padding: 2px var(--space-1);
-  background: var(--accent-primary);
-  color: var(--accent-on);
-  border-radius: var(--radius-sharp);
+  background: #1D1D1F;
+  color: #FFFFFF;
+  border-radius: 9999px;
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 
-/* Safe Horizontal Scroll Container (Zero Outer Box Border) */
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -1487,8 +1468,8 @@ input:disabled {
 
 .pl-table thead th {
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-1);
-  border-top: 1px solid var(--sn-ink);
-  border-bottom: 1px solid var(--sn-ink);
+  border-top: 1px solid #E8E8EC;
+  border-bottom: 1px solid #E8E8EC;
   font-family: var(--font-ui);
   font-size: 0.75rem;
   font-weight: 600;
@@ -1525,7 +1506,6 @@ input:disabled {
   background: var(--sn-stone-soft);
 }
 
-/* BEP Crossover Row: Soft Stone Wash + Solar Dot/Tag (ZERO border-left > 1px) */
 .pl-table tbody tr.bep-row {
   background: var(--sn-stone-soft);
 }
@@ -1553,19 +1533,20 @@ input:disabled {
   width: 8px;
   height: 8px;
   border-radius: var(--radius-pill);
-  background: var(--accent-primary);
+  background: #1D1D1F;
   display: inline-block;
   flex-shrink: 0;
-}
+
+  color: #FFFFFF;}
 
 .bep-tag {
-  background: var(--accent-primary);
-  color: var(--accent-on);
-  border-radius: var(--radius-sharp);
+  background: #1D1D1F;
+  color: #FFFFFF;
+  border-radius: 9999px;
   padding: 2px 6px;
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 
@@ -1581,15 +1562,14 @@ input:disabled {
 
 .pl-table tfoot td {
   padding: var(--space-2) var(--space-2) var(--space-2) var(--space-1);
-  border-top: 1px solid var(--sn-ink);
-  border-bottom: 1px solid var(--sn-ink);
+  border-top: 1px solid #E8E8EC;
+  border-bottom: 1px solid #E8E8EC;
   font-size: 0.9375rem;
   font-weight: 600;
   color: var(--sn-ink);
   white-space: nowrap;
 }
 
-/* --- Footer Colophon ------------------------------------------------------ */
 .site-footer {
   max-width: 1440px;
   margin: 0 auto;
@@ -1610,9 +1590,7 @@ input:disabled {
   font-weight: 500;
 }
 
-/* --- Responsive Breakpoints (Safe Down to 360px) -------------------------- */
-@media (max-width: 1180px) {
-  .masthead-inner,
+@media (max-width: 1180px) {.masthead-inner,
   .broadsheet-col,
   .brief-inner,
   .ledger-band,
@@ -1643,8 +1621,7 @@ input:disabled {
   }
 }
 
-@media (max-width: 1024px) {
-  .phi-workspace {
+@media (max-width: 1024px) {.phi-workspace {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1674,8 +1651,7 @@ input:disabled {
   }
 }
 
-@media (max-width: 720px) {
-  .masthead-inner {
+@media (max-width: 720px) {.masthead-inner {
     padding: var(--space-1) var(--space-3);
     gap: var(--space-1);
   }
@@ -1701,7 +1677,7 @@ input:disabled {
   .preset-btn {
     padding: 0 12px;
     font-size: 0.6875rem;
-    letter-spacing: 0.11em;
+    letter-spacing: 0.01em;
   }
 
   .broadsheet-col {
@@ -1786,8 +1762,7 @@ input:disabled {
   }
 }
 
-@media (max-width: 420px) {
-  .masthead-inner,
+@media (max-width: 420px) {.masthead-inner,
   .broadsheet-col,
   .triband-controls,
   .settlement-slab,
@@ -1817,9 +1792,7 @@ input:disabled {
   }
 }
 
-/* --- Reduced Motion Compliance -------------------------------------------- */
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+@media (prefers-reduced-motion: reduce) {*, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -1827,9 +1800,7 @@ input:disabled {
   }
 }
 
-/* --- Print Investor Brief Layout (1-Tone Crisp Editorial Print) ----------- */
-@media print {
-  .no-print,
+@media print {.no-print,
   .skip-link,
   .masthead-actions,
   .preset-nav,
@@ -1841,13 +1812,13 @@ input:disabled {
 
   body {
     background: #FFFFFF;
-    color: #0A0A0A;
+    color: #1D1D1F;
     font-size: 10pt;
   }
 
   .masthead {
     position: static;
-    border-bottom: 1px solid #0A0A0A;
+    border-bottom: 1px solid #1D1D1F;
   }
 
   .phi-workspace {
@@ -1865,8 +1836,8 @@ input:disabled {
 
   .settlement-slab {
     background: #FFFFFF;
-    color: #0A0A0A;
-    border: 1px solid #0A0A0A;
+    color: #1D1D1F;
+    border: 1px solid #1D1D1F;
     border-radius: 0;
     padding: 12pt;
     page-break-inside: avoid;
@@ -1882,13 +1853,13 @@ input:disabled {
   .settlement-v,
   .settlement-badge,
   .settlement-total-v {
-    color: #0A0A0A;
+    color: #1D1D1F;
   }
 
   .brief-band {
     background: #FFFFFF;
-    border-top: 1px solid #0A0A0A;
-    border-bottom: 1px solid #0A0A0A;
+    border-top: 1px solid #E8E8EC;
+    border-bottom: 1px solid #E8E8EC;
     page-break-inside: avoid;
   }
 
@@ -1915,4 +1886,223 @@ input:disabled {
     min-width: 0;
     font-size: 8.5pt;
   }
+}
+
+:root {
+  --sn-solar: #1D1D1F;
+  --sn-solar-ring: #EAEAEF;
+  --sn-white: #FFFFFF;
+  --sn-ink: #1D1D1F;
+  --sn-stone: #EFEFF2;
+  --sn-stone-soft: #F5F5F7;
+  --sn-hairline: #E8E8EC;
+  --sn-muted: #6E6E73;
+  --sn-dark-surface: #2C2C2E;
+  --sn-dark-border: #3A3A3C;
+  --sn-dark-muted: #A1A1A6;
+  --sn-destructive-light: #D92D20;
+  --sn-destructive-noir: #F87171;
+  --sn-status-active: #1D1D1F;
+  --sn-status-settled-light: #1D1D1F;
+  --sn-status-settled-noir: #FFFFFF;
+  --accent-primary: #1D1D1F;
+  --accent-ring: #EAEAEF;
+  --accent-on: #FFFFFF;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-ui: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius-sharp: 16px;
+  --radius-modal: 20px;
+  --radius-sheet-top: 24px 24px 0 0;
+  --radius-pill: 9999px;
+}
+
+html, body {
+  background: #FFFFFF;
+  color: #1D1D1F;
+  font-family: var(--font-ui);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+::selection {
+  background: #1D1D1F;
+  color: #FFFFFF;
+}
+
+[data-surface="noir"],
+[class*="triband-slab"],
+[class*="summary-slab"],
+[class*="noir-header"],
+[class*="noir-rail"],
+[class*="noir-panel"],
+.triband-summary,
+.order-summary-slab,
+.bag-summary-slab,
+.checkout-slab {
+  --sn-solar: #FFFFFF;
+  --sn-solar-ring: #A1A1A6;
+  --accent-primary: #FFFFFF;
+  --sn-status-active: #FFFFFF;
+  --accent-on: #1D1D1F;
+  --surface-bg: #1D1D1F;
+  --surface-fg: #FFFFFF;
+  --surface-muted: #A1A1A6;
+  --surface-border: #3A3A3C;
+}
+
+[data-surface="noir"] [class*="summary-total"],
+[data-surface="noir"] [class*="posture-total"],
+[data-surface="noir"] [class*="slab-total"],
+[data-surface="noir"] [class*="settlement-total"],
+[data-surface="noir"] [class*="watch-delta"],
+[data-surface="noir"] [class*="risk-id"],
+[data-surface="noir"] .rem-id,
+[data-surface="noir"] .partition-kind,
+[data-surface="noir"] .summary-val--solar,
+[data-surface="noir"] .sn-pulse-highlight,
+[class*="triband-slab"] [class*="total"],
+[class*="summary-slab"] [class*="total"],
+[class*="settlement-slab"] [class*="total"],
+.settlement-total-value,
+.settlement-total-v,
+.settlement-total-v .num-sign,
+.summary-val--solar,
+.rem-id,
+.partition-kind,
+#summaryUrgentCount,
+.triband-summary span[style],
+.summary-slab .badge-urgent,
+.urgent-pill {
+  color: #FFFFFF !important;
+}
+
+.restock-btn,
+.sn-stamp.stamp-p1,
+.sn-edge-tag-ink,
+.chip-urgent,
+.status-urgent,
+.urgent-count,
+.badge-solar {
+  background: #1D1D1F !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+[data-surface="noir"] .chip-urgent,
+[data-surface="noir"] .status-urgent,
+[data-surface="noir"] .urgent-count,
+.triband-slab span:not([class*="muted"]):not([class*="label"]) {
+  color: #FFFFFF;
+}
+
+.meta-sep {
+  color: #6E6E73 !important;
+}
+
+.sn-vertical-rl,
+[class*="vertical-tag"],
+[class*="edge-tag"],
+[class*="hero-tag"] {
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 28px !important;
+  border-radius: 9999px !important;
+  background: #F5F5F7 !important;
+  color: #1D1D1F !important;
+  border: none !important;
+  padding: 4px 12px !important;
+  letter-spacing: 0.02em !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+[class*="price-strip"],
+[class*="photo-price"],
+[class*="edge-price"] {
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  top: 12px !important;
+  left: 12px !important;
+  right: auto !important;
+  bottom: auto !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #1D1D1F !important;
+  border: none !important;
+  padding: 4px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+}
+
+[class*="edition-stamp"],
+[class*="hero-edition"],
+.hero-meta-vertical {
+  position: static !important;
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  margin-bottom: 12px !important;
+  display: inline-block !important;
+}
+
+[class*="solar-o"],
+.hero-spine,
+[class*="ring-decor"],
+[class*="decor-ring"],
+[class*="giant-ring"],
+[class*="hero-ring"],
+[class*="plate-ring"],
+[class*="bg-ring"],
+[class*="specimen-ring"],
+.sn-ring,
+.solar-ring,
+.ring-motif,
+.rings-backdrop {
+  display: none !important;
+}
+
+[data-surface="solar"],
+[data-surface="stone"] {
+  --surface-bg: #F5F5F7 !important;
+  --surface-fg: #1D1D1F !important;
+  --surface-muted: #6E6E73 !important;
+  --surface-border: #E8E8EC !important;
+  background-color: #F5F5F7 !important;
+  color: #1D1D1F !important;
+}
+
+.btn,
+[class*="btn-"],
+button[type="submit"] {
+  border-radius: 9999px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-radius: 12px;
+  border-color: #E8E8EC;
+  background-color: #F5F5F7;
+  color: #1D1D1F;
+}
+
+[data-surface="noir"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-surface="noir"] select,
+[data-surface="noir"] textarea,
+.triband-slab input,
+.triband-slab select,
+.triband-slab textarea {
+  background-color: #2C2C2E;
+  border-color: #3A3A3C;
+  color: #FFFFFF;
+}
+
+img {
+  border-radius: 16px;
 }

@@ -433,11 +433,11 @@
     for (let step = 0; step <= 4; step++) {
       const val = (maxVal / 4) * step;
       const y = yFor(val);
-      const stroke = step === 0 ? "#0A0A0A" : "#C6C8C2";
+      const stroke = step === 0 ? "#1D1D1F" : "#E8E8EC";
       const dash = step === 0 ? "" : 'stroke-dasharray="2 3"';
       gridSvg += `
         <line x1="${pad.left}" y1="${y.toFixed(1)}" x2="${width - pad.right}" y2="${y.toFixed(1)}" stroke="${stroke}" stroke-width="${step === 0 ? 1.25 : 1}" ${dash}/>
-        <text x="${pad.left - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" font-family="Jost, system-ui, sans-serif" fill="#636560">${fmtCompactCurrency(val)}</text>
+        <text x="${pad.left - 10}" y="${(y + 4).toFixed(1)}" text-anchor="end" font-size="11" font-family="Plus Jakarta Sans, system-ui, sans-serif" fill="#6E6E73">${fmtCompactCurrency(val)}</text>
       `;
     }
 
@@ -448,14 +448,14 @@
     months.forEach((m, i) => {
       const isInspected = i === inspectedMonth;
       const isBep = m.month === model.bepMonthIdx;
-      const labelColor = isInspected || isBep ? "#0A0A0A" : "#636560";
+      const labelColor = isInspected || isBep ? "#1D1D1F" : "#6E6E73";
       const labelWeight = isInspected || isBep ? "600" : "400";
-      xLabels += `<text x="${xFor(i).toFixed(1)}" y="${height - 10}" text-anchor="middle" font-size="11" font-weight="${labelWeight}" font-family="Jost, system-ui, sans-serif" fill="${labelColor}">${m.label}</text>`;
+      xLabels += `<text x="${xFor(i).toFixed(1)}" y="${height - 10}" text-anchor="middle" font-size="11" font-weight="${labelWeight}" font-family="Plus Jakarta Sans, system-ui, sans-serif" fill="${labelColor}">${m.label}</text>`;
     });
 
     let inspectGuide = "";
     const ix = xFor(inspectedMonth);
-    inspectGuide = `<line x1="${ix.toFixed(1)}" y1="${pad.top}" x2="${ix.toFixed(1)}" y2="${pad.top + plotH}" stroke="#0A0A0A" stroke-opacity="0.24" stroke-width="1"/>`;
+    inspectGuide = `<line x1="${ix.toFixed(1)}" y1="${pad.top}" x2="${ix.toFixed(1)}" y2="${pad.top + plotH}" stroke="#1D1D1F" stroke-opacity="0.24" stroke-width="1"/>`;
 
     let bepMarker = "";
     if (model.bepMonthIdx !== -1) {
@@ -470,10 +470,10 @@
       const tagY = Math.max(pad.top + 2, Math.min(pad.top + plotH - tagH - 4, cy - 28));
 
       bepMarker = `
-        <line x1="${cx.toFixed(1)}" y1="${pad.top}" x2="${cx.toFixed(1)}" y2="${pad.top + plotH}" stroke="#0A0A0A" stroke-width="1.25" stroke-dasharray="4 3"/>
-        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="#F8D028" stroke="#0A0A0A" stroke-width="2"/>
-        <rect x="${tagX.toFixed(1)}" y="${tagY.toFixed(1)}" width="${tagW}" height="${tagH}" fill="#F8D028" stroke="#0A0A0A" stroke-width="1"/>
-        <text x="${(tagX + tagW / 2).toFixed(1)}" y="${(tagY + 14.5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" letter-spacing="0.08em" font-family="Jost, system-ui, sans-serif" fill="#0A0A0A">BEP: MONTH ${model.bepMonthIdx}</text>
+        <line x1="${cx.toFixed(1)}" y1="${pad.top}" x2="${cx.toFixed(1)}" y2="${pad.top + plotH}" stroke="#1D1D1F" stroke-width="1.25" stroke-dasharray="4 3"/>
+        <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="#1D1D1F" stroke="#1D1D1F" stroke-width="2"/>
+        <rect x="${tagX.toFixed(1)}" y="${tagY.toFixed(1)}" width="${tagW}" height="${tagH}" fill="#1D1D1F" stroke="#1D1D1F" stroke-width="1"/>
+        <text x="${(tagX + tagW / 2).toFixed(1)}" y="${(tagY + 14.5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" letter-spacing="0.08em" font-family="Plus Jakarta Sans, system-ui, sans-serif" fill="#1D1D1F">BEP: MONTH ${model.bepMonthIdx}</text>
       `;
       callout.textContent = `Operating Break-Even crossed in Month ${model.bepMonthIdx} at ${fmtCurrency(m.revenue)}/mo revenue (${m.endCust.toLocaleString("en-US")} active customers).`;
     } else {
@@ -495,11 +495,11 @@
       <svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${ariaSummary}">
         ${gridSvg}
         ${inspectGuide}
-        <polyline fill="none" stroke="#636560" stroke-width="2" stroke-dasharray="6 4" points="${costPts}"/>
-        <polyline fill="none" stroke="#0A0A0A" stroke-width="2.5" points="${revPts}"/>
+        <polyline fill="none" stroke="#6E6E73" stroke-width="2" stroke-dasharray="6 4" points="${costPts}"/>
+        <polyline fill="none" stroke="#1D1D1F" stroke-width="2.5" points="${revPts}"/>
         ${months.map((m, i) => `
-          <circle cx="${xFor(i).toFixed(1)}" cy="${yFor(m.totalCost).toFixed(1)}" r="3.5" fill="#ECEEE9" stroke="#636560" stroke-width="1.5"/>
-          <rect x="${(xFor(i) - 3).toFixed(1)}" y="${(yFor(m.revenue) - 3).toFixed(1)}" width="6" height="6" fill="#0A0A0A"/>
+          <circle cx="${xFor(i).toFixed(1)}" cy="${yFor(m.totalCost).toFixed(1)}" r="3.5" fill="#F5F5F7" stroke="#6E6E73" stroke-width="1.5"/>
+          <rect x="${(xFor(i) - 3).toFixed(1)}" y="${(yFor(m.revenue) - 3).toFixed(1)}" width="6" height="6" fill="#1D1D1F"/>
         `).join("")}
         ${bepMarker}
         ${xLabels}
