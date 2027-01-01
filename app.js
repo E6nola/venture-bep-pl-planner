@@ -472,8 +472,8 @@
       bepMarker = `
         <line x1="${cx.toFixed(1)}" y1="${pad.top}" x2="${cx.toFixed(1)}" y2="${pad.top + plotH}" stroke="#1D1D1F" stroke-width="1.25" stroke-dasharray="4 3"/>
         <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="7" fill="#1D1D1F" stroke="#1D1D1F" stroke-width="2"/>
-        <rect x="${tagX.toFixed(1)}" y="${tagY.toFixed(1)}" width="${tagW}" height="${tagH}" fill="#1D1D1F" stroke="#1D1D1F" stroke-width="1"/>
-        <text x="${(tagX + tagW / 2).toFixed(1)}" y="${(tagY + 14.5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" letter-spacing="0.08em" font-family="Plus Jakarta Sans, system-ui, sans-serif" fill="#1D1D1F">BEP: MONTH ${model.bepMonthIdx}</text>
+        <rect x="${tagX.toFixed(1)}" y="${tagY.toFixed(1)}" width="${tagW}" height="${tagH}" rx="6" fill="#1D1D1F" stroke="#1D1D1F" stroke-width="1"/>
+        <text x="${(tagX + tagW / 2).toFixed(1)}" y="${(tagY + 14.5).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="600" letter-spacing="0.08em" font-family="Plus Jakarta Sans, system-ui, sans-serif" fill="#FFFFFF">BEP: MONTH ${model.bepMonthIdx}</text>
       `;
       callout.textContent = `Operating Break-Even crossed in Month ${model.bepMonthIdx} at ${fmtCurrency(m.revenue)}/mo revenue (${m.endCust.toLocaleString("en-US")} active customers).`;
     } else {
