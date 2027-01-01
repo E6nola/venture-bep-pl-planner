@@ -2106,3 +2106,7 @@ textarea {
 img {
   border-radius: 16px;
 }
+
+:has(> .hero-spine) {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
