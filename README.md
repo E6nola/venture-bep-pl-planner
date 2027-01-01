@@ -30,7 +30,7 @@ Connects digital business strategy with financial engineering: quantifying how p
 ## Tech Stack
 
 - Vanilla HTML5, CSS3, ES6+ JavaScript (zero runtime dependencies)
-- Inline SVG data visualization, tabular numeric typography (`Bodoni Moda` + `Jost`), and high-contrast editorial broadsheet styling (`#FFFFFF` / `#0A0A0A` / `#F8D028` / `#DFE1DD` / `#ECEEE9`)
+- Inline SVG data visualization, tabular numeric typography (`Newsreader` + `Plus Jakarta Sans`), and high-contrast editorial broadsheet styling (`#FFFFFF` / `#0A0A0A` / `#1D1D1F` / `#DFE1DD` / `#ECEEE9`)
 
 ## Author
 
